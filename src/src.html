@@ -10,7 +10,7 @@
 <link rel="icon" href="{{logo}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#060d1a; --bg2:#0b1628; --card:#101e36; --line:#1d3152;
@@ -19,8 +19,8 @@
   --gold:#ffcf33; --sun:#ff9a3c;
   --wa:#25d366; --wa-d:#1ebe5b;
   --r:18px; --r-s:12px;
-  --f-head:"Baloo 2",system-ui,sans-serif;
-  --f-body:"DM Sans",system-ui,sans-serif;
+  --f-head:"Baloo 2","Noto Sans Sinhala",system-ui,sans-serif;
+  --f-body:"DM Sans","Noto Sans Sinhala",system-ui,sans-serif;
   --ease-out:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -170,6 +170,28 @@ footer{border-top:1px solid var(--line);padding:44px 0 100px;color:var(--muted);
   .nav .btn span{display:none}
   .price{font-size:46px}
 }
+
+html[lang=si] h1,html[lang=si] h2,html[lang=si] h3{font-family:"Noto Sans Sinhala",sans-serif;font-weight:700;line-height:1.3}
+html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
+.right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:var(--muted);font:700 13px var(--f-body);padding:7px 11px;border-radius:999px;cursor:pointer;transition:background-color .15s var(--ease-out),color .15s var(--ease-out)}
+.lang button:hover{color:var(--text)}
+.lang button[aria-pressed=true]{background:var(--blue);color:#04121f}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gal{display:grid;gap:12px;margin-top:22px}
+.g5{grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px}
+.g5 figure:first-child{grid-row:1/3}
+.g5 figure:nth-child(4),.g5 figure:nth-child(5){}
+.gal figure{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);margin:0}
+.g5{grid-template-areas:"a b c" "a d e"}
+.g5 figure:nth-child(1){grid-area:a}.g5 figure:nth-child(2){grid-area:b}.g5 figure:nth-child(3){grid-area:c}.g5 figure:nth-child(4){grid-area:d}.g5 figure:nth-child(5){grid-area:e}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease-out)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(3,8,18,.88));font-weight:700;font-size:15px}
+.credits{margin-top:28px;font-size:12px;color:#7d8daa}
+@media (max-width:900px){.g5{grid-template-columns:1fr 1fr;grid-template-rows:240px 160px 160px;grid-template-areas:"a a" "b c" "d e"}}
+@media (max-width:600px){.lang button{padding:6px 8px}.nav .btn{display:none}.brand small{display:none}}
 </style>
 </head>
 <body>
@@ -192,18 +214,25 @@ footer{border-top:1px solid var(--line);padding:44px 0 100px;color:var(--muted);
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Panda Tours Beruwala, go to top">
+    <a class="brand" href="#top" aria-label="Panda Tours Beruwala">
       <img src="{{logo}}" alt="" width="44" height="44">
-      <span>Panda Tours<small>Beruwala, Sri Lanka</small></span>
+      <span>Panda Tours<small data-i18n="brand.sub">Beruwala, Sri Lanka</small></span>
     </a>
     <ul>
-      <li><a href="#tours">Tours</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#cars">Cars</a></li>
-      <li><a href="#book">Book</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="#tours" data-i18n="nav.tours">Tours</a></li>
+      <li><a href="#places" data-i18n="nav.places">Places</a></li>
+      <li><a href="#services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#cars" data-i18n="nav.cars">Cars</a></li>
+      <li><a href="#book" data-i18n="nav.book">Book</a></li>
     </ul>
-    <a class="btn btn-wa wa-link" href="#book"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="si" aria-pressed="false" lang="si">සිං</button>
+      </div>
+      <a class="btn btn-wa wa-link" href="#book" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+    </div>
   </div>
 </header>
 
@@ -211,17 +240,17 @@ footer{border-top:1px solid var(--line);padding:44px 0 100px;color:var(--muted);
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="tag"><i aria-hidden="true"></i>Available 24/7, all island</div>
-        <h1>Your trusted driver in <span>Sri Lanka</span></h1>
-        <p>Airport pickup and drop, day tours and round tours from Beruwala. Clean AC cars, an English-speaking driver and fair prices. Book directly, no agency in between.</p>
+        <div class="tag"><i aria-hidden="true"></i><span data-i18n="hero.tag">Available 24/7, all island</span></div>
+        <h1 data-i18n="hero.h1">Your trusted driver in <span>Sri Lanka</span></h1>
+        <p data-i18n="hero.p">Airport pickup and drop, day tours and round tours from Beruwala. Clean AC cars, an English-speaking driver and fair prices. Book directly, no agency in between.</p>
         <div class="cta">
-          <a class="btn btn-wa wa-link" data-msg="Hello Panda Tours! I would like to book a ride." href="#book"><svg aria-hidden="true"><use href="#i-wa"/></svg>Book on WhatsApp</a>
+          <a class="btn btn-wa wa-link" data-msg="Hello Panda Tours! I would like to book a ride." href="#book"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta">Book on WhatsApp</span></a>
           <a class="btn btn-ghost" href="tel:+94701689498"><svg aria-hidden="true"><use href="#i-phone"/></svg>070 168 9498</a>
         </div>
         <div class="facts">
-          <div><b>12 years</b>on Sri Lankan roads</div>
-          <div><b>From $70</b>day tours</div>
-          <div><b>Cash</b>any currency</div>
+          <div><b data-i18n="f1b">12 years</b><span data-i18n="f1">on Sri Lankan roads</span></div>
+          <div><b data-i18n="f2b">From $70</b><span data-i18n="f2">day tours</span></div>
+          <div><b data-i18n="f3b">Cash</b><span data-i18n="f3">any currency</span></div>
         </div>
       </div>
       <img class="hero-logo" src="{{logo}}" alt="Panda Tours Beruwala logo" width="520" height="501">
@@ -230,109 +259,131 @@ footer{border-top:1px solid var(--line);padding:44px 0 100px;color:var(--muted);
 
   <section class="offers" id="tours">
     <div class="wrap">
-      <h2 class="rv">Popular tours</h2>
-      <p class="lead rv">Fixed prices, everything agreed before the trip. No hidden fees.</p>
+      <h2 class="rv" data-i18n="tours.h">Popular tours</h2>
+      <p class="lead rv" data-i18n="tours.lead">Fixed prices, everything agreed before the trip. No hidden fees.</p>
       <div class="offer-grid">
         <article class="offer main rv">
-          <span class="badge">Best value</span>
-          <h3>Round tour by car</h3>
-          <div class="price">$80 <small>per day</small></div>
+          <span class="badge" data-i18n="badge">Best value</span>
+          <h3 data-i18n="r.h">Round tour by car</h3>
+          <div class="price">$80 <small data-i18n="perday">per day</small></div>
           <ul>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>All included: car with AC and driver</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Up to 150 km per day</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Up to 3 people (more people for a small extra charge)</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>You choose the route: Ella, Kandy, Sigiriya, the south coast and more</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="r.l1">All included: car with AC and driver</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="r.l2">Up to 150 km per day</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="r.l3">Up to 3 people (more people for a small extra charge)</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="r.l4">You choose the route: Sigiriya, Kandy, Ella, Yala and more</span></li>
           </ul>
-          <a class="btn btn-wa wa-link" data-msg="Hello! I'm interested in the round tour ($80 per day)." href="#book"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask about dates</a>
+          <a class="btn btn-wa wa-link" data-msg="Hello! I'm interested in the round tour ($80 per day)." href="#book"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="r.cta">Ask about dates</span></a>
         </article>
         <article class="offer rv">
-          <h3>Bentota to Galle day tour</h3>
-          <div class="price">$70 <small>per trip</small></div>
+          <h3 data-i18n="g.h">Bentota to Galle day tour</h3>
+          <div class="price">$70 <small data-i18n="pertrip">per trip</small></div>
           <ul>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Madu River</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Turtle hatchery</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Moonstone mine</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mask museum</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Galle</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p.madu">Madu River boat safari</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p.turtle">Turtle hatchery</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p.moon">Moonstone mine</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p.mask">Mask museum</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p.galle">Galle Fort</span></li>
           </ul>
-          <a class="btn btn-wa wa-link" data-msg="Hello! I'm interested in the Bentota to Galle day tour ($70)." href="#book"><svg aria-hidden="true"><use href="#i-wa"/></svg>Book this tour</a>
+          <a class="btn btn-wa wa-link" data-msg="Hello! I'm interested in the Bentota to Galle day tour ($70)." href="#book"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="g.cta">Book this tour</span></a>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="services">
+  <section id="places">
     <div class="wrap">
-      <h2 class="rv">What I can do for you</h2>
+      <h2 class="rv" data-i18n="pl.h">Places you will see</h2>
+      <p class="lead rv" data-i18n="pl.lead1">Stops on the Bentota to Galle day tour.</p>
+      <div class="gal g5">
+        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kothduwa_Island_in_Madu_Ganga.jpg?width=900" alt="Kothduwa Island on the Madu River" loading="lazy"><figcaption data-i18n="p.madu">Madu River boat safari</figcaption></figure>
+        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Turtle_Sanctuary%2C_Kosgoda_%289824634943%29.jpg?width=900" alt="Baby turtles at Kosgoda turtle hatchery" loading="lazy"><figcaption data-i18n="p.turtle">Turtle hatchery</figcaption></figure>
+        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moonstone_mine_2.jpg?width=900" alt="Worker at a moonstone mine in Sri Lanka" loading="lazy"><figcaption data-i18n="p.moon">Moonstone mine</figcaption></figure>
+        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ambalangoda_Mask_Museum_-_Oct_10%2C_2013.jpg?width=900" alt="Ambalangoda Masks Museum" loading="lazy"><figcaption data-i18n="p.mask">Mask museum</figcaption></figure>
+        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Galle_Fort_lighthouse_Leuchtturm_%2835113214702%29.jpg?width=900" alt="Galle Fort and lighthouse" loading="lazy"><figcaption data-i18n="p.galle">Galle Fort</figcaption></figure>
+      </div>
+      <p class="lead rv" style="margin-top:44px" data-i18n="pl.lead2">Ideas for a round tour. Tell me where you want to go.</p>
+      <div class="gal g5">
+        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg?width=900" alt="Sigiriya Rock Fortress" loading="lazy"><figcaption data-i18n="p.sig">Sigiriya</figcaption></figure>
+        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nine_arch_bridge_1.jpg?width=900" alt="Nine Arch Bridge in Ella" loading="lazy"><figcaption data-i18n="p.ella">Ella, Nine Arch Bridge</figcaption></figure>
+        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg?width=900" alt="Temple of the Tooth in Kandy" loading="lazy"><figcaption data-i18n="p.kandy">Kandy, Temple of the Tooth</figcaption></figure>
+        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Lankan_Elephants_in_Yala_National_Park.jpg?width=900" alt="Elephants in Yala National Park" loading="lazy"><figcaption data-i18n="p.yala">Yala safari</figcaption></figure>
+        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Lanka%2C_Bentota%2C_beach_%282%29.JPG?width=900" alt="Bentota beach" loading="lazy"><figcaption data-i18n="p.beach">Bentota beach</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="fleet" id="services">
+    <div class="wrap">
+      <h2 class="rv" data-i18n="svc.h">What I can do for you</h2>
       <div class="svc">
-        <div class="rv"><svg aria-hidden="true"><use href="#i-plane"/></svg><span><h3>Airport pickup and drop</h3><p>Pickup and drop at Colombo airport and your hotel, any time of day or night.</p></span></div>
-        <div class="rv"><svg aria-hidden="true"><use href="#i-sun"/></svg><span><h3>Day tours</h3><p>One day trips from Beruwala, Bentota and nearby beaches.</p></span></div>
-        <div class="rv"><svg aria-hidden="true"><use href="#i-map"/></svg><span><h3>Round tours</h3><p>Several days around the island with your own driver.</p></span></div>
-        <div class="rv"><svg aria-hidden="true"><use href="#i-city"/></svg><span><h3>City tours</h3><p>Colombo, Galle and other towns, with stops where you want.</p></span></div>
-        <div class="rv"><svg aria-hidden="true"><use href="#i-boat"/></svg><span><h3>Boat safari</h3><p>Boat trips on the river, like the Madu River.</p></span></div>
-        <div class="rv"><svg aria-hidden="true"><use href="#i-paw"/></svg><span><h3>Wildlife safari</h3><p>Trips to national parks to see wild animals.</p></span></div>
-        <div class="rv"><svg aria-hidden="true"><use href="#i-mount"/></svg><span><h3>Adventure tours</h3><p>Hiking, rafting and other activities, arranged on request.</p></span></div>
+        <div class="rv"><svg aria-hidden="true"><use href="#i-plane"/></svg><span><h3 data-i18n="s1h">Airport pickup and drop</h3><p data-i18n="s1p">Pickup and drop at Colombo airport and your hotel, any time of day or night.</p></span></div>
+        <div class="rv"><svg aria-hidden="true"><use href="#i-sun"/></svg><span><h3 data-i18n="s2h">Day tours</h3><p data-i18n="s2p">One day trips from Beruwala, Bentota and nearby beaches.</p></span></div>
+        <div class="rv"><svg aria-hidden="true"><use href="#i-map"/></svg><span><h3 data-i18n="s3h">Round tours</h3><p data-i18n="s3p">Several days around the island with your own driver.</p></span></div>
+        <div class="rv"><svg aria-hidden="true"><use href="#i-city"/></svg><span><h3 data-i18n="s4h">City tours</h3><p data-i18n="s4p">Colombo, Galle and other towns, with stops where you want.</p></span></div>
+        <div class="rv"><svg aria-hidden="true"><use href="#i-boat"/></svg><span><h3 data-i18n="s5h">Boat safari</h3><p data-i18n="s5p">Boat trips on the river, like the Madu River.</p></span></div>
+        <div class="rv"><svg aria-hidden="true"><use href="#i-paw"/></svg><span><h3 data-i18n="s6h">Wildlife safari</h3><p data-i18n="s6p">Trips to national parks to see wild animals.</p></span></div>
+        <div class="rv"><svg aria-hidden="true"><use href="#i-mount"/></svg><span><h3 data-i18n="s7h">Adventure tours</h3><p data-i18n="s7p">Hiking, rafting and other activities, arranged on request.</p></span></div>
       </div>
-      <p class="note rv">Prices for transfers depend on the route. <b>Send your pickup and destination on WhatsApp</b> and get the price in a few minutes.</p>
+      <p class="note rv" data-i18n="svc.note">Prices for transfers depend on the route. <b>Send your pickup and destination on WhatsApp</b> and get the price in a few minutes.</p>
     </div>
   </section>
 
-  <section class="fleet" id="cars">
+  <section id="cars">
     <div class="wrap">
-      <h2 class="rv">Cars</h2>
-      <p class="lead rv">All cars have air conditioning. Tell me how many people and how much luggage, and I will choose the right one.</p>
+      <h2 class="rv" data-i18n="cars.h">Cars</h2>
+      <p class="lead rv" data-i18n="cars.lead">All cars have air conditioning. Tell me how many people and how much luggage, and I will choose the right one.</p>
       <div class="cars">
-        <article class="car rv"><figure><img class="contain" src="{{prius}}" alt="Toyota Prius sedan" loading="lazy" width="540" height="360"></figure><div><h3>Toyota Prius</h3><p>Sedan with AC. Comfortable for couples and small families.</p></div></article>
-        <article class="car rv"><figure><img class="contain" src="{{fit}}" alt="Honda Fit Shuttle" loading="lazy" width="720" height="375"></figure><div><h3>Honda Fit Shuttle</h3><p>Compact car with AC and a big boot for suitcases.</p></div></article>
-        <article class="car rv"><figure><img src="{{van}}" alt="Toyota HiAce van" loading="lazy" width="525" height="350"></figure><div><h3>Toyota HiAce van</h3><p>Van with AC for groups and families with lots of luggage.</p></div></article>
+        <article class="car rv"><figure><img class="contain" src="{{prius}}" alt="Toyota Prius" width="540" height="360"></figure><div><h3>Toyota Prius</h3><p data-i18n="c1">Sedan with AC. Comfortable for couples and small families.</p></div></article>
+        <article class="car rv"><figure><img class="contain" src="{{fit}}" alt="Honda Fit Shuttle" width="720" height="375"></figure><div><h3>Honda Fit Shuttle</h3><p data-i18n="c2">Compact car with AC and a big boot for suitcases.</p></div></article>
+        <article class="car rv"><figure><img src="{{van}}" alt="Toyota HiAce" width="525" height="350"></figure><div><h3>Toyota HiAce</h3><p data-i18n="c3">Van with AC for groups and families with lots of luggage.</p></div></article>
       </div>
     </div>
   </section>
 
-  <section id="book">
+  <section class="fleet" id="book">
     <div class="wrap book-grid">
       <div>
-        <h2 class="rv">Book in one minute</h2>
-        <p class="lead rv">Fill in the form and your message opens in WhatsApp. You just press send.</p>
+        <h2 class="rv" data-i18n="b.h">Book in one minute</h2>
+        <p class="lead rv" data-i18n="b.lead">Fill in the form and your message opens in WhatsApp. You just press send.</p>
         <div class="steps">
-          <div class="rv"><b>1</b><p><strong>Fill in the form</strong>Date, pickup place and where you want to go.</p></div>
-          <div class="rv"><b>2</b><p><strong>Send on WhatsApp</strong>The message is ready, nothing to type.</p></div>
-          <div class="rv"><b>3</b><p><strong>Get your price</strong>I reply quickly and confirm your ride.</p></div>
+          <div class="rv"><b>1</b><p><strong data-i18n="st1b">Fill in the form</strong><span data-i18n="st1">Date, pickup place and where you want to go.</span></p></div>
+          <div class="rv"><b>2</b><p><strong data-i18n="st2b">Send on WhatsApp</strong><span data-i18n="st2">The message is ready, nothing to type.</span></p></div>
+          <div class="rv"><b>3</b><p><strong data-i18n="st3b">Get your price</strong><span data-i18n="st3">I reply quickly and confirm your ride.</span></p></div>
         </div>
       </div>
       <form id="bookForm" class="rv" novalidate>
-        <label class="full">Service
+        <label class="full"><span data-i18n="l.service">Service</span>
           <select name="service">
-            <option>Airport pickup</option>
-            <option>Airport drop</option>
-            <option>Round tour ($80 per day)</option>
-            <option>Bentota to Galle day tour ($70)</option>
-            <option>Day tour</option>
-            <option>City tour</option>
-            <option>Boat or wildlife safari</option>
-            <option>Other</option>
+            <option value="Airport pickup" data-i18n="o1">Airport pickup</option>
+            <option value="Airport drop" data-i18n="o2">Airport drop</option>
+            <option value="Round tour ($80 per day)" data-i18n="o3">Round tour ($80 per day)</option>
+            <option value="Bentota to Galle day tour ($70)" data-i18n="o4">Bentota to Galle day tour ($70)</option>
+            <option value="Day tour" data-i18n="o5">Day tour</option>
+            <option value="City tour" data-i18n="o6">City tour</option>
+            <option value="Boat or wildlife safari" data-i18n="o7">Boat or wildlife safari</option>
+            <option value="Other" data-i18n="o8">Other</option>
           </select>
         </label>
-        <label>Date<input type="date" name="date" required></label>
-        <label>Time<input type="time" name="time"></label>
-        <label>Pickup<input name="from" placeholder="Hotel or airport" required></label>
-        <label>Destination<input name="to" placeholder="Where to go"></label>
-        <label>People<input type="number" name="people" min="1" max="15" value="2"></label>
-        <label>Your name<input name="name" placeholder="Name" autocomplete="name"></label>
-        <button class="btn btn-wa" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</button>
+        <label><span data-i18n="l.date">Date</span><input type="date" name="date" required></label>
+        <label><span data-i18n="l.time">Time</span><input type="time" name="time"></label>
+        <label><span data-i18n="l.from">Pickup</span><input name="from" data-i18n-ph="ph.from" placeholder="Hotel or airport" required></label>
+        <label><span data-i18n="l.to">Destination</span><input name="to" data-i18n-ph="ph.to" placeholder="Where to go"></label>
+        <label><span data-i18n="l.people">People</span><input type="number" name="people" min="1" max="15" value="2"></label>
+        <label><span data-i18n="l.name">Your name</span><input name="name" data-i18n-ph="ph.name" placeholder="Name" autocomplete="name"></label>
+        <button class="btn btn-wa" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="btn.send">Send on WhatsApp</span></button>
       </form>
     </div>
   </section>
 
   <section class="about" id="about">
     <div class="wrap about-grid">
-      <img class="rv" src="{{owner}}" alt="Your driver from Panda Tours Beruwala" width="320" height="320" loading="lazy">
+      <img class="rv" src="{{owner}}" alt="Driver of Panda Tours Beruwala" width="320" height="320">
       <div>
-        <h2 class="rv">Your driver and guide</h2>
-        <p class="rv">I have been driving tourists around Sri Lanka for 12 years. I know the roads, the best stops and the places tourists often miss.</p>
-        <p class="rv">I work 24/7 and go anywhere on the island. Safe, reliable and comfortable travel, with one person you can always call.</p>
+        <h2 class="rv" data-i18n="a.h">Your driver and guide</h2>
+        <p class="rv" data-i18n="a1">I have been driving tourists around Sri Lanka for 12 years. I know the roads, the best stops and the places tourists often miss.</p>
+        <p class="rv" data-i18n="a2">I work 24/7 and go anywhere on the island. Safe, reliable and comfortable travel, with one person you can always call.</p>
         <div class="chips rv">
-          <span>12 years of experience</span><span>English speaking</span><span>24/7, all island</span><span>Cash, any currency</span>
+          <span data-i18n="ch1">12 years of experience</span><span data-i18n="ch2">English speaking</span><span data-i18n="ch3">24/7, all island</span><span data-i18n="ch4">Cash, any currency</span>
         </div>
       </div>
     </div>
@@ -340,10 +391,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 100px;color:var(--muted);
 
   <section class="rev">
     <div class="wrap">
-      <h2 class="rv">Travelled with us?</h2>
-      <p class="lead rv">Your review on Google helps other travellers find an honest driver. Thank you!</p>
+      <h2 class="rv" data-i18n="rv.h">Travelled with us?</h2>
+      <p class="lead rv" data-i18n="rv.lead">Your review on Google helps other travellers find an honest driver. Thank you!</p>
       <div class="cta rv">
-        <a class="btn btn-ghost" href="https://g.page/r/CWl8A1lb0kRpEBE/review" target="_blank" rel="noopener"><svg aria-hidden="true" style="color:var(--gold)"><use href="#i-star"/></svg>Leave a Google review</a>
+        <a class="btn btn-ghost" href="https://g.page/r/CWl8A1lb0kRpEBE/review" target="_blank" rel="noopener"><svg aria-hidden="true" style="color:var(--gold)"><use href="#i-star"/></svg><span data-i18n="rv.btn">Leave a Google review</span></a>
       </div>
     </div>
   </section>
@@ -353,48 +404,134 @@ footer{border-top:1px solid var(--line);padding:44px 0 100px;color:var(--muted);
   <div class="wrap foot">
     <div>
       <strong>Panda Tours Beruwala</strong>
-      <span>Your trusted travel partner</span>
-      <span>Beruwala, Sri Lanka</span>
+      <span data-i18n="ft.tag">Your trusted travel partner</span>
+      <span data-i18n="brand.sub">Beruwala, Sri Lanka</span>
     </div>
     <div>
       <a class="wa-link" href="#book">WhatsApp: 070 168 9498</a>
-      <a href="tel:+94755747226">Also: 075 574 7226</a>
-      <a href="tel:+94701689498">Call: 070 168 9498</a>
+      <a href="tel:+94701689498"><span data-i18n="ft.call">Call</span>: 070 168 9498</a>
+      <a href="tel:+94755747226"><span data-i18n="ft.also">Also</span>: 075 574 7226</a>
     </div>
     <div class="social">
       <a href="https://www.facebook.com/share/1AZwWen2UW/" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
       <a href="https://www.instagram.com/pandatoursberuwala/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
     </div>
   </div>
+  <p class="wrap credits">Place photos: Wikimedia Commons. Knthabrew (CC BY-SA 4.0), Antony Stanley (CC BY-SA 2.0), Wouter Hagens (public domain), Sarvodaya Shramadana Movement (CC BY 2.0), Flashpacker Travelguide (CC BY-SA 2.0), Gayomiw (CC BY-SA 4.0), Dbulathwatta (CC BY-SA 4.0), A.Savin (FAL), C.J. Hatton (CC BY-SA 4.0), Vincent van Zeijst (CC BY-SA 3.0).</p>
 </footer>
 
-<a class="fab wa-link" href="#book" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<a class="fab wa-link" href="#book" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <script>
+const I18N = {
+ru: {
+"brand.sub":"Берувела, Шри-Ланка",
+"nav.tours":"Туры","nav.places":"Места","nav.services":"Услуги","nav.cars":"Машины","nav.book":"Бронь",
+"hero.tag":"Работаем 24/7 по всему острову",
+"hero.h1":"Ваш надёжный водитель на <span>Шри-Ланке</span>",
+"hero.p":"Встреча и проводы в аэропорту, однодневные туры и туры по острову из Берувелы. Чистые машины с кондиционером, водитель говорит по-английски, честные цены. Бронь напрямую, без агентств.",
+"hero.cta":"Забронировать в WhatsApp",
+"f1b":"12 лет","f1":"за рулём на Шри-Ланке","f2b":"От $70","f2":"туры на день","f3b":"Наличные","f3":"любая валюта",
+"tours.h":"Популярные туры","tours.lead":"Цена известна заранее, всё обговариваем до поездки. Без скрытых доплат.",
+"badge":"Выгодно","r.h":"Тур по острову на машине","perday":"в день",
+"r.l1":"Всё включено: машина с кондиционером и водитель","r.l2":"До 150 км в день","r.l3":"До 3 человек (за каждого следующего небольшая доплата)","r.l4":"Маршрут выбираете вы: Сигирия, Канди, Элла, Яла и другие",
+"r.cta":"Уточнить даты",
+"g.h":"Тур из Бентоты в Галле","pertrip":"за поездку","g.cta":"Забронировать тур",
+"p.madu":"Лодочное сафари по реке Маду","p.turtle":"Черепашья ферма","p.moon":"Шахта лунного камня","p.mask":"Музей масок","p.galle":"Форт Галле",
+"p.sig":"Сигирия","p.ella":"Элла, мост «Девять арок»","p.kandy":"Канди, Храм Зуба Будды","p.yala":"Сафари в Яле","p.beach":"Пляж Бентоты",
+"pl.h":"Что вы увидите","pl.lead1":"Остановки тура из Бентоты в Галле.","pl.lead2":"Идеи для тура по острову. Скажите, куда хотите поехать.",
+"svc.h":"Чем могу помочь",
+"s1h":"Встреча и проводы в аэропорту","s1p":"Аэропорт Коломбо и ваш отель, в любое время дня и ночи.",
+"s2h":"Туры на один день","s2p":"Поездки на день из Берувелы, Бентоты и с ближайших пляжей.",
+"s3h":"Туры по острову","s3p":"Несколько дней по Шри-Ланке с личным водителем.",
+"s4h":"Экскурсии по городам","s4p":"Коломбо, Галле и другие города, остановки где захотите.",
+"s5h":"Лодочное сафари","s5p":"Прогулки на лодке по реке, например по реке Маду.",
+"s6h":"Сафари с животными","s6p":"Поездки в национальные парки, чтобы увидеть диких животных.",
+"s7h":"Активный отдых","s7p":"Походы, рафтинг и другое, организуем по запросу.",
+"svc.note":"Цена трансфера зависит от маршрута. <b>Напишите в WhatsApp, откуда и куда</b>, и получите цену за несколько минут.",
+"cars.h":"Машины","cars.lead":"Во всех машинах есть кондиционер. Скажите, сколько вас и сколько багажа, и я подберу машину.",
+"c1":"Седан с кондиционером. Удобно для пар и небольших семей.","c2":"Компактная машина с кондиционером и большим багажником.","c3":"Микроавтобус с кондиционером для групп и семей с большим багажом.",
+"b.h":"Бронь за одну минуту","b.lead":"Заполните форму, и сообщение откроется в WhatsApp. Останется нажать «отправить».",
+"st1b":"Заполните форму","st1":"Дата, место встречи и куда ехать.","st2b":"Отправьте в WhatsApp","st2":"Сообщение уже готово, ничего печатать не нужно.","st3b":"Получите цену","st3":"Я быстро отвечу и подтвержу поездку.",
+"l.service":"Услуга","l.date":"Дата","l.time":"Время","l.from":"Откуда","l.to":"Куда","l.people":"Человек","l.name":"Ваше имя",
+"ph.from":"Отель или аэропорт","ph.to":"Куда ехать","ph.name":"Имя","btn.send":"Отправить в WhatsApp",
+"o1":"Встреча в аэропорту","o2":"Поездка в аэропорт","o3":"Тур по острову ($80 в день)","o4":"Тур Бентота → Галле ($70)","o5":"Тур на день","o6":"Экскурсия по городу","o7":"Лодочное сафари или сафари с животными","o8":"Другое",
+"a.h":"Ваш водитель и гид","a1":"Я вожу туристов по Шри-Ланке уже 12 лет. Знаю дороги, лучшие остановки и места, которые туристы часто пропускают.","a2":"Работаю 24/7 и еду в любую точку острова. Безопасно, надёжно и удобно, и всегда есть человек, которому можно позвонить.",
+"ch1":"12 лет опыта","ch2":"Говорю по-английски","ch3":"24/7, весь остров","ch4":"Наличные, любая валюта",
+"rv.h":"Уже ездили с нами?","rv.lead":"Ваш отзыв в Google помогает другим туристам найти честного водителя. Спасибо!","rv.btn":"Оставить отзыв в Google",
+"ft.tag":"Ваш надёжный партнёр в путешествиях","ft.call":"Звонок","ft.also":"Ещё номер"
+},
+si: {
+"brand.sub":"බේරුවල, ශ්‍රී ලංකාව",
+"nav.tours":"චාරිකා","nav.places":"ස්ථාන","nav.services":"සේවා","nav.cars":"වාහන","nav.book":"වෙන්කරන්න",
+"hero.tag":"පැය 24 පුරා, මුළු දිවයිනටම",
+"hero.h1":"ශ්‍රී ලංකාවේ ඔබේ විශ්වාසවන්ත <span>රියදුරා</span>",
+"hero.p":"බේරුවල සිට ගුවන්තොටුපළ ගෙන යාම සහ රැගෙන ඒම, එක් දින චාරිකා සහ දිවයින වටා චාරිකා. පිරිසිදු වායුසමීකරණ වාහන, ඉංග්‍රීසි කතා කරන රියදුරෙක් සහ සාධාරණ මිල. අතරමැදියන් නැතිව කෙලින්ම වෙන්කරන්න.",
+"hero.cta":"WhatsApp හරහා වෙන්කරන්න",
+"f1b":"අවුරුදු 12","f1":"ශ්‍රී ලංකාවේ මාර්ගවල","f2b":"$70 සිට","f2":"එක් දින චාරිකා","f3b":"මුදලින්","f3":"ඕනෑම මුදල් වර්ගයක්",
+"tours.h":"ජනප්‍රිය චාරිකා","tours.lead":"ස්ථාවර මිල, ගමනට පෙර සියල්ල එකඟ වේ. සැඟවුණු ගාස්තු නැත.",
+"badge":"හොඳම වටිනාකම","r.h":"මෝටර් රථයෙන් දිවයින වටා චාරිකාව","perday":"දිනකට",
+"r.l1":"සියල්ල ඇතුළත්: වායුසමීකරණ වාහනය සහ රියදුරා","r.l2":"දිනකට කි.මී. 150 දක්වා","r.l3":"පුද්ගලයින් 3 දක්වා (වැඩි පිරිසකට සුළු අමතර ගාස්තුවක්)","r.l4":"මාර්ගය ඔබ තෝරන්න: සීගිරිය, මහනුවර, ඇල්ල, යාල සහ තවත්",
+"r.cta":"දින ගැන විමසන්න",
+"g.h":"බෙන්තොට සිට ගාල්ල දක්වා එක් දින චාරිකාව","pertrip":"එක් ගමනකට","g.cta":"මෙම චාරිකාව වෙන්කරන්න",
+"p.madu":"මාදු ගඟේ බෝට්ටු සවාරිය","p.turtle":"කැස්බෑ පැටවුන් ඇති කරන ස්ථානය","p.moon":"සඳකාන්ත පතල","p.mask":"වෙස් මුහුණු කෞතුකාගාරය","p.galle":"ගාලු කොටුව",
+"p.sig":"සීගිරිය","p.ella":"ඇල්ල, ආරුක්කු නවයේ පාලම","p.kandy":"මහනුවර, ශ්‍රී දළදා මාළිගාව","p.yala":"යාල සෆාරි","p.beach":"බෙන්තොට වෙරළ",
+"pl.h":"ඔබ දකින ස්ථාන","pl.lead1":"බෙන්තොට සිට ගාල්ල චාරිකාවේ නැවතුම්.","pl.lead2":"දිවයින වටා චාරිකාවක් සඳහා අදහස්. ඔබට යාමට අවශ්‍ය තැන කියන්න.",
+"svc.h":"මට ඔබට කළ හැකි දේ",
+"s1h":"ගුවන්තොටුපළ ගෙන යාම සහ රැගෙන ඒම","s1p":"කොළඹ ගුවන්තොටුපළ සහ ඔබේ හෝටලය අතර, දිවා රෑ ඕනෑම වේලාවක.",
+"s2h":"එක් දින චාරිකා","s2p":"බේරුවල, බෙන්තොට සහ අවට වෙරළ තීරවල සිට එක් දින ගමන්.",
+"s3h":"දිවයින වටා චාරිකා","s3p":"ඔබේම රියදුරෙක් සමඟ දින කිහිපයක් දිවයින වටා.",
+"s4h":"නගර චාරිකා","s4p":"කොළඹ, ගාල්ල සහ වෙනත් නගර, ඔබ කැමති තැන්වල නවතිමින්.",
+"s5h":"බෝට්ටු සවාරි","s5p":"මාදු ගඟ වැනි ගංගාවල බෝට්ටු ගමන්.",
+"s6h":"වනජීවී සෆාරි","s6p":"වන සතුන් බැලීමට ජාතික වනෝද්‍යානවලට ගමන්.",
+"s7h":"වික්‍රමාන්විත චාරිකා","s7p":"කඳු නැගීම, ගංගා පහුරු යාත්‍රා සහ වෙනත් ක්‍රියාකාරකම්, ඉල්ලීම මත.",
+"svc.note":"ප්‍රවාහන මිල මාර්ගය අනුව වෙනස් වේ. <b>ගමන ආරම්භය සහ ගමනාන්තය WhatsApp මඟින් එවන්න</b>, මිනිත්තු කිහිපයකින් මිල ලැබේ.",
+"cars.h":"වාහන","cars.lead":"සියලුම වාහන වායුසමීකරණය කර ඇත. පුද්ගලයින් ගණන සහ ගමන් මලු ප්‍රමාණය කියන්න, මම සුදුසු වාහනය තෝරා දෙන්නම්.",
+"c1":"වායුසමීකරණ සෙඩාන් රථයකි. යුවළයන්ට සහ කුඩා පවුල්වලට පහසුයි.","c2":"වායුසමීකරණ කුඩා රථයකි, ගමන් මලු සඳහා විශාල ඉඩක් ඇත.","c3":"කණ්ඩායම් සහ බොහෝ ගමන් මලු ඇති පවුල් සඳහා වායුසමීකරණ වෑන් රථයකි.",
+"b.h":"මිනිත්තුවකින් වෙන්කරන්න","b.lead":"පෝරමය පුරවන්න, ඔබේ පණිවිඩය WhatsApp හි විවෘත වේ. යවන්න ඔබන්න පමණයි.",
+"st1b":"පෝරමය පුරවන්න","st1":"දිනය, ගෙන යන ස්ථානය සහ යාමට අවශ්‍ය තැන.","st2b":"WhatsApp මඟින් යවන්න","st2":"පණිවිඩය සූදානම්, කිසිවක් ටයිප් කිරීමට අවශ්‍ය නැත.","st3b":"මිල ලබාගන්න","st3":"මම ඉක්මනින් පිළිතුරු දී ඔබේ ගමන තහවුරු කරන්නම්.",
+"l.service":"සේවාව","l.date":"දිනය","l.time":"වේලාව","l.from":"ගෙන යන ස්ථානය","l.to":"ගමනාන්තය","l.people":"පුද්ගලයින්","l.name":"ඔබේ නම",
+"ph.from":"හෝටලය හෝ ගුවන්තොටුපළ","ph.to":"යන තැන","ph.name":"නම","btn.send":"WhatsApp මඟින් යවන්න",
+"o1":"ගුවන්තොටුපළෙන් රැගෙන ඒම","o2":"ගුවන්තොටුපළට ගෙන යාම","o3":"දිවයින වටා චාරිකාව (දිනකට $80)","o4":"බෙන්තොට සිට ගාල්ල චාරිකාව ($70)","o5":"එක් දින චාරිකාව","o6":"නගර චාරිකාව","o7":"බෝට්ටු හෝ වනජීවී සෆාරි","o8":"වෙනත්",
+"a.h":"ඔබේ රියදුරා සහ මගපෙන්වන්නා","a1":"මම අවුරුදු 12ක් තිස්සේ සංචාරකයින් ශ්‍රී ලංකාව පුරා රැගෙන යනවා. මාර්ග, හොඳම නැවතුම් සහ සංචාරකයින්ට බොහෝ විට මඟහැරෙන ස්ථාන මම දන්නවා.","a2":"මම පැය 24 පුරා වැඩ කරන අතර දිවයිනේ ඕනෑම තැනකට යනවා. ආරක්ෂිත, විශ්වාසදායක සහ සුවපහසු ගමනක්, ඕනෑම වේලාවක ඇමතිය හැකි කෙනෙක් සමඟ.",
+"ch1":"අවුරුදු 12ක පළපුරුද්ද","ch2":"ඉංග්‍රීසි කතා කරයි","ch3":"පැය 24, මුළු දිවයිනම","ch4":"මුදලින්, ඕනෑම මුදල් වර්ගයක්",
+"rv.h":"අප සමඟ ගමන් කළාද?","rv.lead":"Google හි ඔබේ සමාලෝචනය අනෙක් සංචාරකයින්ට අවංක රියදුරෙක් සොයා ගැනීමට උදව් වේ. ස්තූතියි!","rv.btn":"Google සමාලෝචනයක් තබන්න",
+"ft.tag":"ඔබේ විශ්වාසවන්ත සංචාරක සහකරු","ft.call":"අමතන්න","ft.also":"තවත් අංකයක්"
+}
+};
+
 const WA = "94701689498";
 const wa = m => "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
 document.querySelectorAll(".wa-link").forEach(a => {
   a.href = wa(a.dataset.msg || "Hello Panda Tours! I would like to book a ride.");
   a.target = "_blank"; a.rel = "noopener";
 });
+const EN = {};
+document.querySelectorAll("[data-i18n]").forEach(el => { EN[el.dataset.i18n] ??= el.innerHTML; });
+document.querySelectorAll("[data-i18n-ph]").forEach(el => { EN[el.dataset.i18nPh] ??= el.placeholder; });
+function setLang(l){
+  const d = l === "en" ? EN : I18N[l];
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = d[el.dataset.i18n] ?? EN[el.dataset.i18n]; if (v != null) el.innerHTML = v; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = d[el.dataset.i18nPh] ?? EN[el.dataset.i18nPh]; });
+  document.documentElement.lang = l;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  try { localStorage.setItem("lang", l); } catch(e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let start = "en";
+try { start = localStorage.getItem("lang") || ""; } catch(e) {}
+if (!start) { const n = (navigator.language || "en").slice(0,2); start = I18N[n] ? n : "en"; }
+if (start !== "en") setLang(start);
 const f = document.getElementById("bookForm");
 f.date.min = new Date().toISOString().slice(0,10);
 f.addEventListener("submit", e => {
   e.preventDefault();
-  if (!f.date.value || !f.from.value.trim()) {
-    (!f.date.value ? f.date : f.from).focus();
-    return;
-  }
+  if (!f.date.value || !f.from.value.trim()) { (!f.date.value ? f.date : f.from).focus(); return; }
   const d = Object.fromEntries(new FormData(f));
-  const lines = [
-    "Hello Panda Tours! I want to book:",
-    "Service: " + d.service,
-    "Date: " + d.date + (d.time ? " at " + d.time : ""),
-    "Pickup: " + d.from,
-    d.to ? "Destination: " + d.to : "",
-    "People: " + d.people,
-    d.name ? "Name: " + d.name : ""
-  ].filter(Boolean);
+  const lines = ["Hello Panda Tours! I want to book:", "Service: " + d.service,
+    "Date: " + d.date + (d.time ? " at " + d.time : ""), "Pickup: " + d.from,
+    d.to ? "Destination: " + d.to : "", "People: " + d.people, d.name ? "Name: " + d.name : "",
+    "Language: " + document.documentElement.lang.toUpperCase()].filter(Boolean);
   window.open(wa(lines.join("\n")), "_blank");
 });
 const io = new IntersectionObserver(es => es.forEach(x => {
