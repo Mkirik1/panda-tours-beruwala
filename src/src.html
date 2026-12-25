@@ -71,7 +71,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(6,13,26,.88);backdrop-fi
 
 /* offers */
 .offers{background:var(--bg2)}
-.offer-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:36px}
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
 .offer{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column}
 .offer.main{background:linear-gradient(160deg,#13305a 0%,var(--card) 70%);border-color:#2b5c99}
 .price{font:800 54px/1 var(--f-head);color:var(--gold)}
@@ -286,6 +286,27 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
           </ul>
           <a class="btn btn-wa wa-link" data-msg="Hello! I'm interested in the Bentota to Galle day tour ($70)." href="#book"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="g.cta">Book this tour</span></a>
         </article>
+        <article class="offer rv">
+          <h3 data-i18n="u.h">Udawalawe safari package</h3>
+          <div class="price">$250 <small data-i18n="u.s">for 2 people</small></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="u.l1">Pickup from Kalutara, Beruwala, Bentota or Ahungalla</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="u.l2">Return trip by car</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="u.l3">Jeep safari in Udawalawe National Park</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="u.l4">All included: jeep, park tickets and car</span></li>
+          </ul>
+          <a class="btn btn-wa wa-link" data-msg="Hello! I'm interested in the Udawalawe safari package ($250 for 2 people)." href="#book"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="u.cta">Book this tour</span></a>
+        </article>
+        <article class="offer rv">
+          <h3 data-i18n="e.h">Ella and Udawalawe safari day tour</h3>
+          <div class="price">$350 <small data-i18n="e.s">all included</small></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="e.l1">From the Bentota area to Ella and back in one day</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="e.l2">Udawalawe National Park jeep safari on the way</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="e.l3">All included: jeep, park tickets and car</span></li>
+          </ul>
+          <a class="btn btn-wa wa-link" data-msg="Hello! I'm interested in the Ella and Udawalawe safari day tour ($350)." href="#book"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="e.cta">Book this tour</span></a>
+        </article>
       </div>
     </div>
   </section>
@@ -361,6 +382,8 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
             <option value="Day tour" data-i18n="o5">Day tour</option>
             <option value="City tour" data-i18n="o6">City tour</option>
             <option value="Boat or wildlife safari" data-i18n="o7">Boat or wildlife safari</option>
+            <option value="Udawalawe safari package ($250 for 2 people)" data-i18n="o9">Udawalawe safari package ($250 for 2 people)</option>
+            <option value="Ella and Udawalawe safari day tour ($350)" data-i18n="o10">Ella and Udawalawe safari day tour ($350)</option>
             <option value="Other" data-i18n="o8">Other</option>
           </select>
         </label>
@@ -408,9 +431,8 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
       <span data-i18n="brand.sub">Beruwala, Sri Lanka</span>
     </div>
     <div>
-      <a class="wa-link" href="#book">WhatsApp: 070 168 9498</a>
+      <a class="wa-link" href="#book">WhatsApp: 075 574 7226</a>
       <a href="tel:+94701689498"><span data-i18n="ft.call">Call</span>: 070 168 9498</a>
-      <a href="tel:+94755747226"><span data-i18n="ft.also">Also</span>: 075 574 7226</a>
     </div>
     <div class="social">
       <a href="https://www.facebook.com/share/1AZwWen2UW/" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
@@ -425,6 +447,9 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
 <script>
 const I18N = {
 ru: {
+"u.h":"Сафари в Удавалаве","u.s":"за 2 человек","u.l1":"Забираем из Калутары, Берувелы, Бентоты или Ахунгаллы","u.l2":"Дорога туда и обратно на машине","u.l3":"Сафари на джипе в национальном парке Удавалаве","u.l4":"Всё включено: джип, билеты в парк и машина","u.cta":"Забронировать сафари",
+"e.h":"Элла и сафари в Удавалаве за один день","e.s":"всё включено","e.l1":"Из района Бентоты в Эллу и обратно за один день","e.l2":"По дороге сафари на джипе в парке Удавалаве","e.l3":"Всё включено: джип, билеты в парк и машина","e.cta":"Забронировать тур",
+"o9":"Сафари в Удавалаве ($250 за 2 человек)","o10":"Элла и сафари в Удавалаве ($350)",
 "brand.sub":"Берувела, Шри-Ланка",
 "nav.tours":"Туры","nav.places":"Места","nav.services":"Услуги","nav.cars":"Машины","nav.book":"Бронь",
 "hero.tag":"Работаем 24/7 по всему острову",
@@ -462,6 +487,9 @@ ru: {
 "ft.tag":"Ваш надёжный партнёр в путешествиях","ft.call":"Звонок","ft.also":"Ещё номер"
 },
 si: {
+"u.h":"උඩවලව සෆාරි පැකේජය","u.s":"පුද්ගලයින් 2කට","u.l1":"කළුතර, බේරුවල, බෙන්තොට හෝ අහුංගල්ලෙන් රැගෙන යාම","u.l2":"මෝටර් රථයෙන් ගොස් ආපසු පැමිණීම","u.l3":"උඩවලව ජාතික වනෝද්‍යානයේ ජීප් සෆාරිය","u.l4":"සියල්ල ඇතුළත්: ජීප් රථය, වනෝද්‍යාන ප්‍රවේශ පත්‍ර සහ වාහනය","u.cta":"සෆාරිය වෙන්කරන්න",
+"e.h":"ඇල්ල සහ උඩවලව සෆාරි එක් දින චාරිකාව","e.s":"සියල්ල ඇතුළත්","e.l1":"බෙන්තොට ප්‍රදේශයේ සිට ඇල්ලට ගොස් එදිනම ආපසු","e.l2":"අතරමගදී උඩවලව ජාතික වනෝද්‍යානයේ ජීප් සෆාරිය","e.l3":"සියල්ල ඇතුළත්: ජීප් රථය, වනෝද්‍යාන ප්‍රවේශ පත්‍ර සහ වාහනය","e.cta":"මෙම චාරිකාව වෙන්කරන්න",
+"o9":"උඩවලව සෆාරි පැකේජය (පුද්ගලයින් 2කට $250)","o10":"ඇල්ල සහ උඩවලව සෆාරි ($350)",
 "brand.sub":"බේරුවල, ශ්‍රී ලංකාව",
 "nav.tours":"චාරිකා","nav.places":"ස්ථාන","nav.services":"සේවා","nav.cars":"වාහන","nav.book":"වෙන්කරන්න",
 "hero.tag":"පැය 24 පුරා, මුළු දිවයිනටම",
@@ -500,7 +528,7 @@ si: {
 }
 };
 
-const WA = "94701689498";
+const WA = "94755747226";
 const wa = m => "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
 document.querySelectorAll(".wa-link").forEach(a => {
   a.href = wa(a.dataset.msg || "Hello Panda Tours! I would like to book a ride.");
