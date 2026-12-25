@@ -189,6 +189,12 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease-out)}
 .gal figure:hover img{transform:scale(1.04)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(3,8,18,.88));font-weight:700;font-size:15px}
+
+.trips{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px}
+.trips figure:first-child{grid-column:span 2;grid-row:span 2}
+.trips figure:nth-last-child(-n+2){grid-column:span 2}
+.gal video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:900px){.trips{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.trips figure:last-child{grid-column:span 2}}
 .credits{margin-top:28px;font-size:12px;color:#7d8daa}
 @media (max-width:900px){.g5{grid-template-columns:1fr 1fr;grid-template-rows:240px 160px 160px;grid-template-areas:"a a" "b c" "d e"}}
 @media (max-width:600px){.lang button{padding:6px 8px}.nav .btn{display:none}.brand small{display:none}}
@@ -220,6 +226,7 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
     </a>
     <ul>
       <li><a href="#tours" data-i18n="nav.tours">Tours</a></li>
+      <li><a href="#trips" data-i18n="nav.trips">Photos</a></li>
       <li><a href="#places" data-i18n="nav.places">Places</a></li>
       <li><a href="#services" data-i18n="nav.services">Services</a></li>
       <li><a href="#cars" data-i18n="nav.cars">Cars</a></li>
@@ -311,12 +318,28 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
     </div>
   </section>
 
+  <section id="trips">
+    <div class="wrap">
+      <h2 class="rv" data-i18n="tr.h">From our trips</h2>
+      <p class="lead rv" data-i18n="tr.lead">Real photos and videos from tours with our guests.</p>
+      <div class="gal trips">
+        <figure class="rv"><video src="trips/elephant.mp4" poster="trips/grass.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Wild elephant seen on safari"></video><figcaption data-i18n="t.video">Wild elephant on safari</figcaption></figure>
+        <figure class="rv"><img src="trips/herd.jpg" alt="Elephant family on safari" loading="lazy"><figcaption data-i18n="t.herd">Elephant safari</figcaption></figure>
+        <figure class="rv"><img src="trips/lake.jpg" alt="Elephant by a lake" loading="lazy"><figcaption data-i18n="t.lake">Wild elephant by the lake</figcaption></figure>
+        <figure class="rv"><img src="trips/madu.jpg" alt="Birds on the Madu River" loading="lazy"><figcaption data-i18n="t.madu">Madu River</figcaption></figure>
+        <figure class="rv"><img src="trips/waterfall.jpg" alt="Waterfall in the hills" loading="lazy"><figcaption data-i18n="t.fall">Waterfalls</figcaption></figure>
+        <figure class="rv"><img src="trips/tea.jpg" alt="Tea plantation in Nuwara Eliya" loading="lazy"><figcaption data-i18n="t.tea">Tea plantation, Nuwara Eliya</figcaption></figure>
+        <figure class="rv"><img src="trips/coast.jpg" alt="Palm trees on the south coast" loading="lazy"><figcaption data-i18n="t.coast">South coast</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section id="places">
     <div class="wrap">
       <h2 class="rv" data-i18n="pl.h">Places you will see</h2>
       <p class="lead rv" data-i18n="pl.lead1">Stops on the Bentota to Galle day tour.</p>
       <div class="gal g5">
-        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kothduwa_Island_in_Madu_Ganga.jpg?width=900" alt="Kothduwa Island on the Madu River" loading="lazy"><figcaption data-i18n="p.madu">Madu River boat safari</figcaption></figure>
+        <figure class="rv"><img src="trips/madu.jpg" alt="Madu River" loading="lazy"><figcaption data-i18n="p.madu">Madu River boat safari</figcaption></figure>
         <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Turtle_Sanctuary%2C_Kosgoda_%289824634943%29.jpg?width=900" alt="Baby turtles at Kosgoda turtle hatchery" loading="lazy"><figcaption data-i18n="p.turtle">Turtle hatchery</figcaption></figure>
         <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moonstone_mine_2.jpg?width=900" alt="Worker at a moonstone mine in Sri Lanka" loading="lazy"><figcaption data-i18n="p.moon">Moonstone mine</figcaption></figure>
         <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ambalangoda_Mask_Museum_-_Oct_10%2C_2013.jpg?width=900" alt="Ambalangoda Masks Museum" loading="lazy"><figcaption data-i18n="p.mask">Mask museum</figcaption></figure>
@@ -418,6 +441,7 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
       <p class="lead rv" data-i18n="rv.lead">Your review on Google helps other travellers find an honest driver. Thank you!</p>
       <div class="cta rv">
         <a class="btn btn-ghost" href="https://g.page/r/CWl8A1lb0kRpEBE/review" target="_blank" rel="noopener"><svg aria-hidden="true" style="color:var(--gold)"><use href="#i-star"/></svg><span data-i18n="rv.btn">Leave a Google review</span></a>
+        <a class="btn btn-ghost" href="https://maps.app.goo.gl/vZNUcoDqmd9UTWEv8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-map"/></svg><span data-i18n="rv.map">Find us on Google Maps</span></a>
       </div>
     </div>
   </section>
@@ -439,7 +463,7 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
       <a href="https://www.instagram.com/pandatoursberuwala/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
     </div>
   </div>
-  <p class="wrap credits">Place photos: Wikimedia Commons. Knthabrew (CC BY-SA 4.0), Antony Stanley (CC BY-SA 2.0), Wouter Hagens (public domain), Sarvodaya Shramadana Movement (CC BY 2.0), Flashpacker Travelguide (CC BY-SA 2.0), Gayomiw (CC BY-SA 4.0), Dbulathwatta (CC BY-SA 4.0), A.Savin (FAL), C.J. Hatton (CC BY-SA 4.0), Vincent van Zeijst (CC BY-SA 3.0).</p>
+  <p class="wrap credits">Place photos: Wikimedia Commons. Antony Stanley (CC BY-SA 2.0), Wouter Hagens (public domain), Sarvodaya Shramadana Movement (CC BY 2.0), Flashpacker Travelguide (CC BY-SA 2.0), Gayomiw (CC BY-SA 4.0), Dbulathwatta (CC BY-SA 4.0), A.Savin (FAL), C.J. Hatton (CC BY-SA 4.0), Vincent van Zeijst (CC BY-SA 3.0).</p>
 </footer>
 
 <a class="fab wa-link" href="#book" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
@@ -447,6 +471,7 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
 <script>
 const I18N = {
 ru: {
+"nav.trips":"Фото","tr.h":"Из наших поездок","tr.lead":"Настоящие фото и видео с туров с нашими гостями.","t.video":"Дикий слон на сафари","t.herd":"Сафари со слонами","t.lake":"Дикий слон у озера","t.madu":"Река Маду","t.fall":"Водопады","t.tea":"Чайная плантация, Нувара-Элия","t.coast":"Южное побережье","rv.map":"Мы на Google Картах",
 "u.h":"Сафари в Удавалаве","u.s":"за 2 человек","u.l1":"Забираем из Калутары, Берувелы, Бентоты или Ахунгаллы","u.l2":"Дорога туда и обратно на машине","u.l3":"Сафари на джипе в национальном парке Удавалаве","u.l4":"Всё включено: джип, билеты в парк и машина","u.cta":"Забронировать сафари",
 "e.h":"Элла и сафари в Удавалаве за один день","e.s":"всё включено","e.l1":"Из района Бентоты в Эллу и обратно за один день","e.l2":"По дороге сафари на джипе в парке Удавалаве","e.l3":"Всё включено: джип, билеты в парк и машина","e.cta":"Забронировать тур",
 "o9":"Сафари в Удавалаве ($250 за 2 человек)","o10":"Элла и сафари в Удавалаве ($350)",
@@ -487,6 +512,7 @@ ru: {
 "ft.tag":"Ваш надёжный партнёр в путешествиях","ft.call":"Звонок","ft.also":"Ещё номер"
 },
 si: {
+"nav.trips":"ඡායාරූප","tr.h":"අපේ ගමන් වලින්","tr.lead":"අපේ අමුත්තන් සමඟ ගිය චාරිකාවල සැබෑ ඡායාරූප සහ වීඩියෝ.","t.video":"සෆාරියේදී වන අලියෙක්","t.herd":"අලි සෆාරිය","t.lake":"වැව අසල වන අලියෙක්","t.madu":"මාදු ගඟ","t.fall":"දිය ඇලි","t.tea":"තේ වතු, නුවරඑළිය","t.coast":"දකුණු වෙරළ","rv.map":"Google සිතියමේ අප සොයන්න",
 "u.h":"උඩවලව සෆාරි පැකේජය","u.s":"පුද්ගලයින් 2කට","u.l1":"කළුතර, බේරුවල, බෙන්තොට හෝ අහුංගල්ලෙන් රැගෙන යාම","u.l2":"මෝටර් රථයෙන් ගොස් ආපසු පැමිණීම","u.l3":"උඩවලව ජාතික වනෝද්‍යානයේ ජීප් සෆාරිය","u.l4":"සියල්ල ඇතුළත්: ජීප් රථය, වනෝද්‍යාන ප්‍රවේශ පත්‍ර සහ වාහනය","u.cta":"සෆාරිය වෙන්කරන්න",
 "e.h":"ඇල්ල සහ උඩවලව සෆාරි එක් දින චාරිකාව","e.s":"සියල්ල ඇතුළත්","e.l1":"බෙන්තොට ප්‍රදේශයේ සිට ඇල්ලට ගොස් එදිනම ආපසු","e.l2":"අතරමගදී උඩවලව ජාතික වනෝද්‍යානයේ ජීප් සෆාරිය","e.l3":"සියල්ල ඇතුළත්: ජීප් රථය, වනෝද්‍යාන ප්‍රවේශ පත්‍ර සහ වාහනය","e.cta":"මෙම චාරිකාව වෙන්කරන්න",
 "o9":"උඩවලව සෆාරි පැකේජය (පුද්ගලයින් 2කට $250)","o10":"ඇල්ල සහ උඩවලව සෆාරි ($350)",
