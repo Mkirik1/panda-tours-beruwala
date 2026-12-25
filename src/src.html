@@ -190,11 +190,11 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
 .gal figure:hover img{transform:scale(1.04)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(3,8,18,.88));font-weight:700;font-size:15px}
 
-.trips{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px}
+.trips{grid-template-columns:repeat(4,1fr);grid-auto-rows:240px}
 .trips figure:first-child{grid-column:span 2;grid-row:span 2}
-.trips figure:nth-last-child(-n+2){grid-column:span 2}
+.trips .w2{grid-column:span 2}
 .gal video{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:900px){.trips{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.trips figure:last-child{grid-column:span 2}}
+@media (max-width:900px){.trips{grid-template-columns:1fr 1fr;grid-auto-rows:180px}}
 .credits{margin-top:28px;font-size:12px;color:#7d8daa}
 @media (max-width:900px){.g5{grid-template-columns:1fr 1fr;grid-template-rows:240px 160px 160px;grid-template-areas:"a a" "b c" "d e"}}
 @media (max-width:600px){.lang button{padding:6px 8px}.nav .btn{display:none}.brand small{display:none}}
@@ -328,6 +328,10 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
         <figure class="rv"><img src="trips/lake.jpg" alt="Elephant by a lake" loading="lazy"><figcaption data-i18n="t.lake">Wild elephant by the lake</figcaption></figure>
         <figure class="rv"><img src="trips/madu.jpg" alt="Birds on the Madu River" loading="lazy"><figcaption data-i18n="t.madu">Madu River</figcaption></figure>
         <figure class="rv"><img src="trips/waterfall.jpg" alt="Waterfall in the hills" loading="lazy"><figcaption data-i18n="t.fall">Waterfalls</figcaption></figure>
+        <figure class="rv w2"><video style="object-position:50% 15%" src="trips/udawalawe.mp4" poster="trips/udawalawe-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Elephant at a waterhole in Udawalawe National Park"></video><figcaption data-i18n="t.uda">Udawalawe National Park</figcaption></figure>
+        <figure class="rv"><img src="trips/calf1.jpg" alt="Elephant mother and calf in Udawalawe" loading="lazy"><figcaption data-i18n="t.uda">Udawalawe National Park</figcaption></figure>
+        <figure class="rv"><img src="trips/calf2.jpg" alt="Elephant with calf in Udawalawe" loading="lazy"><figcaption data-i18n="t.calf">Mother and baby</figcaption></figure>
+        <figure class="rv w2"><img src="trips/herd2.jpg" alt="Elephant herd and safari jeep in Udawalawe" loading="lazy"><figcaption data-i18n="t.jeep">Jeep safari, Udawalawe</figcaption></figure>
         <figure class="rv"><img src="trips/tea.jpg" alt="Tea plantation in Nuwara Eliya" loading="lazy"><figcaption data-i18n="t.tea">Tea plantation, Nuwara Eliya</figcaption></figure>
         <figure class="rv"><img src="trips/coast.jpg" alt="Palm trees on the south coast" loading="lazy"><figcaption data-i18n="t.coast">South coast</figcaption></figure>
       </div>
@@ -471,7 +475,7 @@ html[lang=si] .hero h1{font-size:clamp(32px,4.6vw,52px)}
 <script>
 const I18N = {
 ru: {
-"nav.trips":"Фото","tr.h":"Из наших поездок","tr.lead":"Настоящие фото и видео с туров с нашими гостями.","t.video":"Дикий слон на сафари","t.herd":"Сафари со слонами","t.lake":"Дикий слон у озера","t.madu":"Река Маду","t.fall":"Водопады","t.tea":"Чайная плантация, Нувара-Элия","t.coast":"Южное побережье","rv.map":"Мы на Google Картах",
+"nav.trips":"Фото","tr.h":"Из наших поездок","tr.lead":"Настоящие фото и видео с туров с нашими гостями.","t.video":"Дикий слон на сафари","t.herd":"Сафари со слонами","t.lake":"Дикий слон у озера","t.madu":"Река Маду","t.fall":"Водопады","t.tea":"Чайная плантация, Нувара-Элия","t.coast":"Южное побережье","t.uda":"Национальный парк Удавалаве","t.calf":"Мама и малыш","t.jeep":"Сафари на джипе, Удавалаве","rv.map":"Мы на Google Картах",
 "u.h":"Сафари в Удавалаве","u.s":"за 2 человек","u.l1":"Забираем из Калутары, Берувелы, Бентоты или Ахунгаллы","u.l2":"Дорога туда и обратно на машине","u.l3":"Сафари на джипе в национальном парке Удавалаве","u.l4":"Всё включено: джип, билеты в парк и машина","u.cta":"Забронировать сафари",
 "e.h":"Элла и сафари в Удавалаве за один день","e.s":"всё включено","e.l1":"Из района Бентоты в Эллу и обратно за один день","e.l2":"По дороге сафари на джипе в парке Удавалаве","e.l3":"Всё включено: джип, билеты в парк и машина","e.cta":"Забронировать тур",
 "o9":"Сафари в Удавалаве ($250 за 2 человек)","o10":"Элла и сафари в Удавалаве ($350)",
@@ -512,7 +516,7 @@ ru: {
 "ft.tag":"Ваш надёжный партнёр в путешествиях","ft.call":"Звонок","ft.also":"Ещё номер"
 },
 si: {
-"nav.trips":"ඡායාරූප","tr.h":"අපේ ගමන් වලින්","tr.lead":"අපේ අමුත්තන් සමඟ ගිය චාරිකාවල සැබෑ ඡායාරූප සහ වීඩියෝ.","t.video":"සෆාරියේදී වන අලියෙක්","t.herd":"අලි සෆාරිය","t.lake":"වැව අසල වන අලියෙක්","t.madu":"මාදු ගඟ","t.fall":"දිය ඇලි","t.tea":"තේ වතු, නුවරඑළිය","t.coast":"දකුණු වෙරළ","rv.map":"Google සිතියමේ අප සොයන්න",
+"nav.trips":"ඡායාරූප","tr.h":"අපේ ගමන් වලින්","tr.lead":"අපේ අමුත්තන් සමඟ ගිය චාරිකාවල සැබෑ ඡායාරූප සහ වීඩියෝ.","t.video":"සෆාරියේදී වන අලියෙක්","t.herd":"අලි සෆාරිය","t.lake":"වැව අසල වන අලියෙක්","t.madu":"මාදු ගඟ","t.fall":"දිය ඇලි","t.tea":"තේ වතු, නුවරඑළිය","t.coast":"දකුණු වෙරළ","t.uda":"උඩවලව ජාතික වනෝද්‍යානය","t.calf":"අම්මා සහ පැටියා","t.jeep":"ජීප් සෆාරිය, උඩවලව","rv.map":"Google සිතියමේ අප සොයන්න",
 "u.h":"උඩවලව සෆාරි පැකේජය","u.s":"පුද්ගලයින් 2කට","u.l1":"කළුතර, බේරුවල, බෙන්තොට හෝ අහුංගල්ලෙන් රැගෙන යාම","u.l2":"මෝටර් රථයෙන් ගොස් ආපසු පැමිණීම","u.l3":"උඩවලව ජාතික වනෝද්‍යානයේ ජීප් සෆාරිය","u.l4":"සියල්ල ඇතුළත්: ජීප් රථය, වනෝද්‍යාන ප්‍රවේශ පත්‍ර සහ වාහනය","u.cta":"සෆාරිය වෙන්කරන්න",
 "e.h":"ඇල්ල සහ උඩවලව සෆාරි එක් දින චාරිකාව","e.s":"සියල්ල ඇතුළත්","e.l1":"බෙන්තොට ප්‍රදේශයේ සිට ඇල්ලට ගොස් එදිනම ආපසු","e.l2":"අතරමගදී උඩවලව ජාතික වනෝද්‍යානයේ ජීප් සෆාරිය","e.l3":"සියල්ල ඇතුළත්: ජීප් රථය, වනෝද්‍යාන ප්‍රවේශ පත්‍ර සහ වාහනය","e.cta":"මෙම චාරිකාව වෙන්කරන්න",
 "o9":"උඩවලව සෆාරි පැකේජය (පුද්ගලයින් 2කට $250)","o10":"ඇල්ල සහ උඩවලව සෆාරි ($350)",
